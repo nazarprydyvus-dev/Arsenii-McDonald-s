@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+    <meta charset="UTF-8">
+    <title>Arsenii Visited McDonald's Times</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+            <div class="content"><h1>Arsenii Visited McDonald's Times</h1>
+
+            <h2>Visit Statistics</h2>
+
+          <p id="visits">Total Visits: 0</p>
+<button onclick="addVisit()">I visited McDonald's</button><div class="stats">
+    <div class="stat-card">
+        <h3>This Month</h3>
+       <p id="monthVisits">0 visits</p>xz
+    </div>
+
+    <div class="stat-card">
+        <h3>Last Visit</h3>
+       <p id="lastVisit">Not recorded</p>
+    </div>
+<div class="stat-card">
+    <h3>Total Spent</h3>
+    <p id="totalSpent">0 UAH</p>
+</div></div>
+<h2>Visit History</h2>
+<div class="stat-card">
+    <ul id="visitHistory"></ul>
+</div>
+</div>
+
+          
+    <div class="intro">
+        <svg class="intro-logo" viewBox="0 0 100 100">
+    <path d="M 10 90 C 10 15, 42 15, 50 90 C 58 15, 90 15, 90 90"
+          fill="none"
+          stroke="#ffbc0d"
+          stroke-width="9"
+          stroke-linecap="round"/>
+</svg>
+    </div>
+            </div> <!-- кінець intro -->
+
+<script>
+   let visits = Number(localStorage.getItem("arseniiVisits")) || 0;
+   let monthVisits = Number(localStorage.getItem("monthVisits")) || 0;
+   let currentMonth = new Date().getMonth() + "-" + new Date().getFullYear();
+
+if (localStorage.getItem("savedMonth") !== currentMonth) {
+    monthVisits = 0;
+    localStorage.setItem("monthVisits", 0);
+    localStorage.setItem("savedMonth", currentMonth);
+}
+
+   document.getElementById("monthVisits").textContent = monthVisits + " visits";
+   let totalSpent = Number(localStorage.getItem("totalSpent")) || 0;
+document.getElementById("totalSpent").textContent = totalSpent + " UAH";
+
+document.getElementById("visits").textContent = "Total Visits: " + visits;
+
+let visitHistory = JSON.parse(localStorage.getItem("visitHistory")) || [];
+
+document.getElementById("visitHistory").innerHTML =
+    visitHistory.map(date => "<li>" + date + "</li>").join("");
+    function addVisit() {
+        visits++;
+        monthVisits++;
+localStorage.setItem("monthVisits", monthVisits);
+document.getElementById("monthVisits").textContent = monthVisits + " visits";
+let lastVisit = new Date().toLocaleDateString("uk-UA");
+visitHistory.push(lastVisit);
+localStorage.setItem("visitHistory", JSON.stringify(visitHistory));
+
+document.getElementById("visitHistory").innerHTML =
+    visitHistory.map(date => "<li>" + date + "</li>").join("");
+localStorage.setItem("lastVisit", lastVisit);
+document.getElementById("lastVisit").textContent = lastVisit;
+        let amount = Number(prompt("How much did Arsenii spend?"));
+if (!Number.isNaN(amount) && amount > 0) {
+    totalSpent += amount;
+    localStorage.setItem("totalSpent", totalSpent);
+    document.getElementById("totalSpent").textContent = totalSpent + " UAH";
+}
+        localStorage.setItem("arseniiVisits", visits);
+        document.getElementById("visits").textContent = "Total Visits: " + visits;
+    }
+</script>
+
+</body>
+</html></body></html>
+        
